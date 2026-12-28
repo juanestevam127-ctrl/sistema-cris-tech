@@ -9,17 +9,17 @@ const NOCODB_BASE_ID = process.env.NOCODB_BASE_ID || "";
 
 // Mapeamento estático dos IDs de tabela para performance máxima
 export const NOCO_TABLES = {
-  cris_tech_usuarios: "maavyhm2j7usrc8",
-  cris_tech_layouts: "m38ao1wsc5prv9a",
-  cris_tech_clientes: "mpgirecfls8m0sf",
-  cris_tech_ordens_servico: "mpbpendwo5vbkr5",
-  cris_tech_orcamentos: "mo3mjz0v7k3lb0t",
-  cris_tech_orcamento_itens: "mvtzgv5rhzogj66",
-  cris_tech_orcamento_fotos: "mtmc9k1gr9cski6",
-  cris_tech_modelos_observacao: "m30f38sydw7wv3e",
-  cris_tech_disparos: "mklhm5b54z9986g",
-  cris_tech_clientes_disparo: "mrlnxfl65w3enr7",
-  cris_tech_postagens_agendadas: "m5sjtim5ujebj4d",
+  cris_tech_usuarios: "m0im76uzbdo9apw",
+  cris_tech_layouts: "mqzt1sw4mlwktvd",
+  cris_tech_clientes: "mwabzgavfk65sim",
+  cris_tech_ordens_servico: "m8aa948r9nr0019",
+  cris_tech_orcamentos: "mxbj72yfv3cuteu",
+  cris_tech_orcamento_itens: "mavbg7dw55zsrfd",
+  cris_tech_orcamento_fotos: "mco32vl7lesh6op",
+  cris_tech_modelos_observacao: "mzpylz6xqgj93dp",
+  cris_tech_disparos: "mdqajdcsuibkep9",
+  cris_tech_clientes_disparo: "m377z5egeqxmwpq",
+  cris_tech_postagens_agendadas: "m5l2wtb2iye19ts",
 } as const;
 
 export type NocoTableName = keyof typeof NOCO_TABLES;

@@ -13,6 +13,7 @@ export const NOCO_TABLES = {
   cris_tech_layouts: "mqzt1sw4mlwktvd",
   cris_tech_clientes: "mwabzgavfk65sim",
   cris_tech_ordens_servico: "m8aa948r9nr0019",
+  cris_tech_os_materiais: "mdqn1p3t9v8ajrb",
   cris_tech_orcamentos: "mxbj72yfv3cuteu",
   cris_tech_orcamento_itens: "mavbg7dw55zsrfd",
   cris_tech_orcamento_fotos: "mco32vl7lesh6op",

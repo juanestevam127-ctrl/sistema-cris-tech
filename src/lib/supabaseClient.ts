@@ -93,8 +93,14 @@ export class NocoQueryBuilder {
         return { data: null, error: err };
       }
     })();
-    // Suportar .select() após .insert()
+    // Suportar .select() e .single() após .insert()
     (p as any).select = () => p;
+    (p as any).single = () =>
+      p.then((res: any) => ({
+        data: Array.isArray(res.data) ? res.data[0] || null : res.data,
+        error: res.error,
+      }));
+    (p as any).maybeSingle = (p as any).single;
     return p;
   }
 

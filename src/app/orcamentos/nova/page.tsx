@@ -190,6 +190,7 @@ export default function NovoOrcamentoPage() {
             const totalFormatado = `R$ ${totalItensBanco.toFixed(2).replace(".", ",")}`;
 
             const renderData: Record<string, string> = {
+                "imagem_1.src": "https://pub-c768c8e7142c435aa69a53eb9514e538.r2.dev/assets/9YgevE43iTf4.jpeg",
                 "data.text": formatDate(orc.data_emissao),
                 "cliente.text": orc.cliente_nome || "-",
                 "cpf_cnpj.text": orc.cliente_cpf_cnpj || "-",
@@ -198,23 +199,23 @@ export default function NovoOrcamentoPage() {
                 "estado.text": orc.cliente_estado || "-",
                 "email.text": orc.cliente_email || "-",
                 "telefone.text": orc.cliente_telefone || "-",
-                "tipo1.text": ip[0].tipo,
-                "qntd1.text": ip[0].qntd,
-                "valor1.text": ip[0].valor,
-                "tipo2.text": ip[1].tipo,
-                "qntd2.text": ip[1].qntd,
-                "valor2.text": ip[1].valor,
-                "tipo3.text": ip[2].tipo,
-                "qntd3.text": ip[2].qntd,
-                "valor3.text": ip[2].valor,
-                "tipo4.text": ip[3].tipo,
-                "qntd4.text": ip[3].qntd,
-                "valor4.text": ip[3].valor,
-                "tipo5.text": ip[4].tipo,
-                "qntd5.text": ip[4].qntd,
-                "valor5.text": ip[4].valor,
+                "tipo_1.text": ip[0].tipo,
+                "qntd_1.text": ip[0].qntd,
+                "valor_1.text": ip[0].valor,
+                "tipo_2.text": ip[1].tipo,
+                "qntd_2.text": ip[1].qntd,
+                "valor_2.text": ip[1].valor,
+                "tipo_3.text": ip[2].tipo,
+                "qntd_3.text": ip[2].qntd,
+                "valor_3.text": ip[2].valor,
+                "tipo_4.text": ip[3].tipo,
+                "qntd_4.text": ip[3].qntd,
+                "valor_4.text": ip[3].valor,
+                "tipo_5.text": ip[4].tipo,
+                "qntd_5.text": ip[4].qntd,
+                "valor_5.text": ip[4].valor,
                 "observacao.text": orc.descricao || "-",
-                "taxa_visita.text": "-",
+                "garantia_copy.text": "-",
                 "valor_total.text": totalFormatado,
                 "garantia.text": orc.data_validade
                     ? (() => {
@@ -228,21 +229,22 @@ export default function NovoOrcamentoPage() {
                     : "-"
             };
 
-            const response = await fetch("https://get.renderform.io/api/v2/render", {
+            const response = await fetch("https://render-imagens.vercel.app/api/v1/render", {
                 method: "POST",
                 headers: {
-                    "X-API-KEY": "key-zEze7Eo2dJ3RBLiRtni2z2ANGM5GlHTqW6",
+                    "X-API-KEY": "rf_dev_9f8a7b6c5d4e3f2a1b0c",
                     "Content-Type": "application/json",
                 },
                 body: JSON.stringify({
-                    template: "short-flies-fight-happily-1555",
+                    templateId: "MRnh_l1kKg",
                     data: renderData,
                 }),
             });
 
             const result = await response.json();
+            const imageUrl = result.url || result.href || result.imageUrl;
 
-            if (result.href) {
+            if (imageUrl) {
                 // Tenta atualizar para concluída apenas se não estiver concluída (evita duplicados em concorrência)
                 const { data: orcAtual, error: fetchError } = await supabase
                     .from("cris_tech_orcamentos")
@@ -255,14 +257,14 @@ export default function NovoOrcamentoPage() {
                 }
 
                 await supabase.from("cris_tech_orcamentos").update({
-                    imagem_orc_url: result.href,
+                    imagem_orc_url: imageUrl,
                     imagem_orc_status: "concluida"
                 }).eq("id", orc.id);
 
                 toast.success("✅ Imagem do Orçamento gerada!");
 
                 if (orc.cliente_telefone) {
-                    enviarWhatsApp(orc.cliente_nome, orc.cliente_telefone, result.href);
+                    enviarWhatsApp(orc.cliente_nome, orc.cliente_telefone, imageUrl);
                 }
             }
         } catch (error) {

@@ -37,6 +37,7 @@ async function gerarImagemOS(
     });
 
     const renderData: Record<string, string> = {
+      "imagem_1.src": "https://pub-c768c8e7142c435aa69a53eb9514e538.r2.dev/assets/KozXGhNIrnBe.jpeg",
       "data.text": formatDate(os.data_os),
       "cliente.text": os.cliente_nome || "-",
       "cpf_cnpj.text": os.cliente_cpf_cnpj || "-",
@@ -45,51 +46,52 @@ async function gerarImagemOS(
       "estado.text": os.cliente_estado || "-",
       "email.text": os.cliente_email || "-",
       "telefone.text": os.cliente_telefone || "-",
-      "tipo1.text": mp[0].tipo,
-      "qntd1.text": mp[0].qntd,
-      "valor1.text": mp[0].valor,
-      "tipo2.text": mp[1].tipo,
-      "qntd2.text": mp[1].qntd,
-      "valor2.text": mp[1].valor,
-      "tipo3.text": mp[2].tipo,
-      "qntd3.text": mp[2].qntd,
-      "valor3.text": mp[2].valor,
-      "tipo4.text": mp[3].tipo,
-      "qntd4.text": mp[3].qntd,
-      "valor4.text": mp[3].valor,
-      "tipo5.text": mp[4].tipo,
-      "qntd5.text": mp[4].qntd,
-      "valor5.text": mp[4].valor,
+      "tipo_1.text": mp[0].tipo,
+      "qntd_1.text": mp[0].qntd,
+      "valor_1.text": mp[0].valor,
+      "tipo_2.text": mp[1].tipo,
+      "qntd_2.text": mp[1].qntd,
+      "valor_2.text": mp[1].valor,
+      "tipo_3.text": mp[2].tipo,
+      "qntd_3.text": mp[2].qntd,
+      "valor_3.text": mp[2].valor,
+      "tipo_4.text": mp[3].tipo,
+      "qntd_4.text": mp[3].qntd,
+      "valor_4.text": mp[3].valor,
+      "tipo_5.text": mp[4].tipo,
+      "qntd_5.text": mp[4].qntd,
+      "valor_5.text": mp[4].valor,
       "observacao.text": os.observacoes || "-",
       "numero_ordem_servico.text": String(os.numero_os).padStart(4, "0"),
-      "taxa_visita.text":
+      "garantia_copy.text":
         os.taxa_visita > 0
           ? `R$ ${os.taxa_visita.toFixed(2).replace(".", ",")}`
           : "-",
       "valor_total.text": `R$ ${os.valor_total.toFixed(2).replace(".", ",")}`,
       "garantia.text":
         garantiaDias > 0
-          ? `Garantia: ${garantiaDias} dias`
+          ? `${garantiaDias} dias`
           : "-",
       "nome_cliente_assinatura.text": os.cliente_nome || "-",
     };
 
-    const response = await fetch("https://get.renderform.io/api/v2/render", {
+    const response = await fetch("https://render-imagens.vercel.app/api/v1/render", {
       method: "POST",
       headers: {
-        "X-API-KEY": "key-zEze7Eo2dJ3RBLiRtni2z2ANGM5GlHTqW6",
+        "X-API-KEY": "rf_dev_9f8a7b6c5d4e3f2a1b0c",
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        template: "eager-sheep-bake-madly-1383",
+        templateId: "OOKwO3tdc-",
         data: renderData,
       }),
     });
     const result = await response.json();
-    if (result.href) {
+    const imageUrl = result.url || result.href || result.imageUrl;
+    if (imageUrl) {
       await supabase
         .from("cris_tech_ordens_servico")
-        .update({ imagem_os_url: result.href, imagem_os_status: "concluida" })
+        .update({ imagem_os_url: imageUrl, imagem_os_status: "concluida" })
         .eq("id", os.id);
       toast.success("✅ Imagem da OS gerada com sucesso!");
     } else {

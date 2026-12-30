@@ -276,10 +276,10 @@ export default function NovoOrcamentoPage() {
     const enviarWhatsApp = async (nome: string, telefone: string, imageUrl: string) => {
         try {
             const number = formatWhatsAppNumber(telefone);
-            await fetch("https://evolution-evolution-api.5rqumh.easypanel.host/message/sendMedia/CrisTech", {
+            await fetch("https://evolution-evolution-api.ejsgf6.easypanel.host/message/sendMedia/CrisTech", {
                 method: "POST",
                 headers: {
-                    apikey: "3E977D89D253-4FC5-A1E5-E270C2FDC4D3",
+                    apikey: "670CAD1B2FDC-4A1D-B3D2-DB5496FBD558",
                     "Content-Type": "application/json",
                 },
                 body: JSON.stringify({

@@ -423,9 +423,25 @@ function NovaOSForm() {
 
     setSalvando(true);
     try {
+      // Calcular próximo numero_os e valor_total
+      const { data: ultimasOS } = await supabase
+        .from("cris_tech_ordens_servico")
+        .select("numero_os")
+        .order("numero_os", { ascending: false })
+        .limit(1);
+      const ultimoNumero = ultimasOS && ultimasOS[0]?.numero_os ? Number(ultimasOS[0].numero_os) : 0;
+      const proximoNumero = ultimoNumero + 1;
+
+      const totalMateriais = materiaisValidos.reduce(
+        (acc, m) => acc + (parseFloat(m.quantidade) || 1) * parseBRL(m.valor_unitario),
+        0
+      );
+      const valorTotalCalculado = totalMateriais + taxaV;
+
       const { data: osData, error: osError } = await supabase
         .from("cris_tech_ordens_servico")
         .insert({
+          numero_os: proximoNumero,
           data_os: dataOs,
           cliente_id: clienteId,
           cliente_nome: clienteNome.trim(),
@@ -438,6 +454,7 @@ function NovaOSForm() {
           observacoes: observacoes.trim() || null,
           garantia_meses: parseInt(garantiaMeses, 10) || 0,
           taxa_visita: taxaV,
+          valor_total: valorTotalCalculado,
           status: status,
           criado_por: usuario?.id,
         })

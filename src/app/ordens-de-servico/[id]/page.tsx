@@ -212,8 +212,8 @@ export default function OSDetailPage() {
     })
     : "-";
 
-  const formatBRL = (valor: number) =>
-    valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  const formatBRL = (valor?: number | null) =>
+    (valor ?? 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
   return (
     <AppLayout>
@@ -231,7 +231,7 @@ export default function OSDetailPage() {
         <div className="no-print flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="text-2xl font-bold text-white">
-              OS-{String(os.numero_os).padStart(4, "0")}
+              OS-{String(os.numero_os ?? 0).padStart(4, "0")}
             </h1>
             <p className="text-sm text-[#9CA3AF]">Visualização da Ordem de Serviço</p>
           </div>

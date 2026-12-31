@@ -75,10 +75,9 @@ async function gerarImagemOS(
       "nome_cliente_assinatura.text": os.cliente_nome || "-",
     };
 
-    const response = await fetch("https://render-imagens.vercel.app/api/v1/render", {
+    const response = await fetch("/api/render", {
       method: "POST",
       headers: {
-        "X-API-KEY": "rf_dev_9f8a7b6c5d4e3f2a1b0c",
         "Content-Type": "application/json",
       },
       body: JSON.stringify({

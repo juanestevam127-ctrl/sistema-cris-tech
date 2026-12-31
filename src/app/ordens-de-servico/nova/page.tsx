@@ -488,22 +488,30 @@ function NovaOSForm() {
           .eq("id", orcamentoId);
       }
 
-      // Buscar OS completa com materiais para Renderform
+      // Buscar OS completa para gerar imagem
       const { data: osCompleta } = await supabase
         .from("cris_tech_ordens_servico")
-        .select("*, cris_tech_os_materiais(*)")
+        .select("*")
         .eq("id", osId)
         .single();
 
       if (osCompleta) {
+        const materiaisParaImagem = materiaisInsert.map((m, idx) => ({
+          id: String(idx),
+          os_id: osId,
+          tipo: m.tipo,
+          quantidade: m.quantidade,
+          valor_unitario: m.valor_unitario,
+          valor_total: m.quantidade * m.valor_unitario,
+          ordem: m.ordem,
+        })) as CrisTechOSMaterial[];
+
         const osForRender = {
           ...osCompleta,
-          materiais: (osCompleta as Record<string, unknown>)[
-            "cris_tech_os_materiais"
-          ] as CrisTechOSMaterial[],
+          materiais: materiaisParaImagem,
         } as CrisTechOS & { materiais: CrisTechOSMaterial[] };
 
-        // Chamar Renderform em background
+        // Chamar render-imagens em background
         gerarImagemOS(osForRender);
       }
 

@@ -157,17 +157,25 @@ export default function OSDetailPage() {
     try {
       const { data } = await supabase
         .from("cris_tech_ordens_servico")
-        .select("*, cris_tech_os_materiais(*)")
+        .select("*")
         .eq("id", id)
         .single();
 
       if (data) {
+        const { data: matData } = await supabase
+          .from("cris_tech_os_materiais")
+          .select("*")
+          .eq("os_id", id);
+
+        const materiaisList = ((matData as CrisTechOSMaterial[]) ?? []).map((m) => ({
+          ...m,
+          valor_total: m.valor_total ?? (Number(m.quantidade || 0) * Number(m.valor_unitario || 0)),
+        }));
+
         const raw = data as Record<string, unknown>;
         setOs({
           ...(raw as unknown as CrisTechOS),
-          materiais: (
-            (raw["cris_tech_os_materiais"] as CrisTechOSMaterial[]) ?? []
-          ).sort((a, b) => a.ordem - b.ordem),
+          materiais: materiaisList.sort((a, b) => a.ordem - b.ordem),
         });
       }
     } catch (e) {

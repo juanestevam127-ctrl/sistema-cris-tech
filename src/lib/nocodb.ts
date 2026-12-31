@@ -81,7 +81,7 @@ export const nocodb = {
     const tableId = NOCO_TABLES[tableName];
     const params: Record<string, any> = {};
     if (query.where) params.where = query.where;
-    if (query.limit !== undefined) params.limit = query.limit;
+    params.limit = query.limit !== undefined ? query.limit : 1000;
     if (query.offset !== undefined) params.offset = query.offset;
     if (query.sort) params.sort = query.sort;
     if (query.fields) params.fields = query.fields.join(",");
